@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Army Public School Ambala Cantt - Excellence in Education</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background: #ffffff;
+            color: #1a1a1a;
+        }
+
+        /* Welcome Popup Overlay */
+        .welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .welcome-popup {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 30px;
+            padding: 3rem;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+            animation: popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            border: 3px solid #c62828;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .welcome-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #c62828 0%, #e53935 100%);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(198, 40, 40, 0.3);
+        }
+
+        .welcome-close:hover {
+            transform: rotate(90deg) scale(1.1);
+            box-shadow: 0 6px 20px rgba(198, 40, 40, 0.5);
+        }
+
+        .welcome-badge {
+            font-size: 5rem;
+            text-align: center;
+            margin-bottom: 1.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .welcome-popup h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #c62828 0%, #1565c0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+        }
+
+        .welcome-subtitle {
+            text-align: center;
+            color: #1565c0;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+        }
+
+        .welcome-popup p {
+            text-align: center;
+            color: #37474f;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .welcome-button {
+            display: block;
+            width: 100%;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #4228c6 0%, #4935e5 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            box-shadow: 0 8px 25px rgba(74, 40, 198, 0.3);
+        }
+
+        .welcome-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(198, 40, 40, 0.4);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .army-badge {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #c62828 0%, #d32f2f 50%, #e53935 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            border: 3px solid #1565c0;
+            box-shadow: 0 4px 15px rgba(21, 101, 192, 0.3);
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-main {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c62828 0%, #1565c0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            color: #1565c0;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: #c62828;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #c62828 0%, #1565c0 100%);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(198, 40, 40, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(21, 101, 192, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: float 10s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-40px) rotate(180deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            padding: 0 2rem;
+        }
+
+        .hero-badge {
+            font-size: 6rem;
+            margin-bottom: 2rem;
+            animation: pulse 2s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(198, 40, 40, 0.3));
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #c62828 0%, #1565c0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease;
+            font-weight: 900;
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            color: #1565c0;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: 4px;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            color: #2c3e50;
+            animation: fadeInUp 1s ease 0.4s backwards;
+            font-weight: 500;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.6s backwards;
+        }
+
+        .cta-button {
+            padding: 1.2rem 3rem;
+            font-size: 1.1rem;
+            background: linear-gradient(135deg, #c62828 0%, #e53935 100%);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 25px rgba(198, 40, 40, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(198, 40, 40, 0.4);
+        }
+
+        .cta-button.secondary {
+            background: #fff;
+            border: 2px solid #1565c0;
+            color: #1565c0;
+            box-shadow: 0 8px 25px rgba(21, 101, 192, 0.2);
+        }
+
+        .cta-button.secondary:hover {
+            background: #1565c0;
+            color: #fff;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 10%;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            background: linear-gradient(135deg, #c62828 0%, #1565c0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #546e7a;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.15rem;
+            line-height: 2;
+            color: #37474f;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        .about-text strong {
+            color: #c62828;
+            font-weight: 700;
+        }
+
+        .about-image {
+            height: 450px;
+            background: linear-gradient(135deg, #c62828 0%, #e53935 50%, #1565c0 100%);
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            box-shadow: 0 20px 60px rgba(198, 40, 40, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        /* Academics */
+        .academics {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e3f2fd 100%);
+        }
+
+        .academic-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .academic-card {
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.4s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .academic-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(198, 40, 40, 0.05) 0%, rgba(21, 101, 192, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .academic-card:hover::before {
+            opacity: 1;
+        }
+
+        .academic-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(198, 40, 40, 0.2);
+            border-color: #c62828;
+        }
+
+        .academic-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .academic-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #c62828;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .academic-card p {
+            color: #546e7a;
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Infrastructure */
+        .infrastructure {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .infra-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .infra-item {
+            position: relative;
+            height: 350px;
+            background: linear-gradient(135deg, #c62828 0%, #e53935 50%, #1565c0 100%);
+            border-radius: 25px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(198, 40, 40, 0.3);
+        }
+
+        .infra-item:hover {
+            transform: scale(1.05) rotate(-1deg);
+            box-shadow: 0 20px 50px rgba(198, 40, 40, 0.4);
+        }
+
+        .infra-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2.5rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+        }
+
+        .infra-item h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+            font-weight: 800;
+        }
+
+        .infra-item p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.05rem;
+        }
+
+        /* Activities */
+        .activities {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e3f2fd 100%);
+        }
+
+        .activity-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .activity-card {
+            background: #ffffff;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid #e0e0e0;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .activity-card::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(198, 40, 40, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.5s;
+        }
+
+        .activity-card:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .activity-card:hover {
+            border-color: #c62828;
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(198, 40, 40, 0.2);
+        }
+
+        .activity-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .activity-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #c62828;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .activity-card p {
+            color: #546e7a;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Gallery */
+        .gallery {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            height: 280px;
+            background: linear-gradient(135deg, #6228c6 0%, #6135e5 50%, #1b15c0 100%);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(198, 40, 40, 0.3);
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s;
+        }
+
+        .gallery-item:hover::after {
+            transform: translateX(100%);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(198, 40, 40, 0.4);
+        }
+
+        /* Admission */
+        .admission {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e3f2fd 100%);
+        }
+
+        .admission-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 4rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            border: 2px solid #e0e0e0;
+        }
+
+        .admission-steps {
+            display: grid;
+            gap: 2.5rem;
+        }
+
+        .admission-step {
+            display: flex;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .step-number {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #28aec6 0%, #7e35e5 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+            color: #ffffff;
+            box-shadow: 0 8px 25px rgba(198, 40, 40, 0.3);
+        }
+
+        .step-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+            color: #c62828;
+            font-weight: 700;
+        }
+
+        .step-content p {
+            color: #546e7a;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Contact */
+        .contact {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            text-align: center;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            padding: 2.5rem;
+            background: #ffffff;
+            border-radius: 20px;
+            border: 2px solid #e0e0e0;
+            transition: all 0.4s;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-10px);
+            border-color: #c62828;
+            box-shadow: 0 15px 35px rgba(198, 40, 40, 0.2);
+        }
+
+        .contact-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #c62828;
+            font-weight: 700;
+        }
+
+        .contact-item p {
+            color: #546e7a;
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #c62828 0%, #1565c0 100%);
+            padding: 3rem 10%;
+            text-align: center;
+        }
+
+        footer p {
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 3rem 5%;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .logo-main {
+                font-size: 1.2rem;
+            }
+
+            .army-badge {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+            }
+
+            .welcome-popup {
+                padding: 2rem;
+            }
+
+            .welcome-popup h2 {
+                font-size: 2rem;
+            }
+
+            .welcome-badge {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Popup -->
+    <div id="welcomeOverlay" class="welcome-overlay">
+        <div class="welcome-popup">
+            <button class="welcome-close" onclick="closeWelcome()">×</button>
+            <div class="welcome-badge">🎖️</div>
+            <h2>Welcome to APS Ambala Cantt</h2>
+            <div class="welcome-subtitle">EXCELLENCE IN EDUCATION</div>
+            <p>Discover a legacy of academic excellence, discipline, and character building. Join us in shaping future leaders through quality education and holistic development.</p>
+            <button class="welcome-button" onclick="exploreSchool()">Explore Our School</button>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo-container">
+            <div class="army-badge">🎖️</div>
+            <div class="logo">
+                <div class="logo-main">Army Public School</div>
+                <div class="logo-sub">AMBALA CANTT</div>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#academics">Academics</a></li>
+            <li><a href="#infrastructure">Infrastructure</a></li>
+            <li><a href="#activities">Activities</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#admission">Admission</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">🏛️</div>
+            <h1>Army Public School</h1>
+            <div class="hero-subtitle">AMBALA CANTT</div>
+            <p>Nurturing Excellence, Building Character, Shaping Future Leaders</p>
+            <div class="cta-buttons">
+                <button class="cta-button" onclick="document.getElementById('admission').scrollIntoView({behavior: 'smooth'})">Apply Now</button>
+                <button class="cta-button secondary" onclick="document.getElementById('about').scrollIntoView({behavior: 'smooth'})">Learn More</button>
+            </div>
+        </div>
+    </section>
+<!-- Infrastructure Section -->
+    <section id="infrastructure" class="infrastructure">
+        <h2 class="section-title">Infrastructure</h2>
+        <p class="section-subtitle">World-Class Facilities for Holistic Development</p>
+        <div class="infra-grid">
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>🏫 Smart Classrooms</h3>
+                    <p>Modern, technology-enabled classrooms for interactive learning</p>
+                </div>
+            </div>
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>📖 Library</h3>
+                    <p>Extensive collection of books, journals, and digital resources</p>
+                </div>
+            </div>
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>⚽ Sports Complex</h3>
+                    <p>State-of-the-art facilities for various indoor and outdoor sports</p>
+                </div>
+            </div>
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>🎭 Auditorium</h3>
+                    <p>Modern auditorium for events, performances, and assemblies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities" class="activities">
+        <h2 class="section-title">Co-Curricular Activities</h2>
+        <p class="section-subtitle">Beyond Academics - Building Well-Rounded Individuals</p>
+        <div class="activity-cards">
+            <div class="activity-card">
+                <div class="activity-icon">🎨</div>
+                <h3>Arts & Crafts</h3>
+                <p>Nurturing creativity through painting, sculpture, and various art forms</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">🎵</div>
+                <h3>Music & Dance</h3>
+                <p>Developing talents in vocal, instrumental music, and dance forms</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">⚽</div>
+                <h3>Sports</h3>
+                <p>Training in cricket, football, basketball, athletics, and more</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">🎭</div>
+                <h3>Drama & Debate</h3>
+                <p>Building confidence through theatrical performances and public speaking</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <h2 class="section-title">Gallery</h2>
+        <p class="section-subtitle">Glimpses of Life at APS Ambala Cantt</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">📸</div>
+            <div class="gallery-item">🏆</div>
+            <div class="gallery-item">🎓</div>
+            <div class="gallery-item">🎪</div>
+            <div class="gallery-item">🏅</div>
+            <div class="gallery-item">🎉</div>
+        </div>
+    </section>
+
+    <!-- Admission Section -->
+    <section id="admission" class="admission">
+        <h2 class="section-title">Admission Process</h2>
+        <p class="section-subtitle">Join Our Distinguished Community</p>
+        <div class="admission-content">
+            <div class="admission-steps">
+                <div class="admission-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Registration</h3>
+                        <p>Fill out the admission form available at the school office or download from our website. Submit required documents including birth certificate, transfer certificate, and photographs.</p>
+                    </div>
+                </div>
+                <div class="admission-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Entrance Assessment</h3>
+                        <p>Students will appear for an age-appropriate assessment to evaluate their academic readiness and potential.</p>
+                    </div>
+                </div>
+                <div class="admission-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Interview</h3>
+                        <p>Parents and students meet with our admissions committee for a brief interview to understand expectations and answer queries.</p>
+                    </div>
+                </div>
+                <div class="admission-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Confirmation</h3>
+                        <p>Upon selection, complete the admission formalities by paying fees and submitting all required documents to secure your seat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-subtitle">Get in Touch with Us</p>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>📍 Address</h3>
+                <p>Army Public School<br>Ambala Cantt<br>Haryana, India</p>
+            </div>
+            <div class="contact-item">
+                <h3>📞 Phone</h3>
+                <p>+91-XXXX-XXXXXX<br>+91-XXXX-XXXXXX</p>
+            </div>
+            <div class="contact-item" onclick="openEnquiryForm()" style="cursor: pointer;">
+                <h3>📧 Email / Enquiry</h3>
+                <p>principal@apsambala.edu.in<br>info@apsambala.edu.in<br><br><strong style="color: #c62828;">Click here to send enquiry</strong></p>
+            </div>
+            <div class="contact-item">
+                <h3>⏰ Office Hours</h3>
+                <p>Monday - Friday<br>8:00 AM - 3:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enquiry Form Overlay -->
+    <div id="enquiryOverlay" class="welcome-overlay" style="display: none;">
+        <div class="enquiry-form-container">
+            <button class="welcome-close" onclick="closeEnquiryForm()">×</button>
+            <div class="form-header">
+                <div class="welcome-badge">📝</div>
+                <h2>Student Enquiry Form</h2>
+                <div class="welcome-subtitle">ARMY PUBLIC SCHOOL AMBALA CANTT</div>
+            </div>
+            
+            <form id="enquiryForm" class="enquiry-form" onsubmit="submitEnquiry(event)">
+                <div class="form-section">
+                    <h3 class="form-section-title">Student Details</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Student Name *</label>
+                            <input type="text" name="studentName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Birth *</label>
+                            <input type="date" name="dob" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gender *</label>
+                            <select name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Class Applying For *</label>
+                            <select name="class" required>
+                                <option value="">Select Class</option>
+                                <option value="nursery">Nursery</option>
+                                <option value="lkg">LKG</option>
+                                <option value="ukg">UKG</option>
+                                <option value="1">Class 1</option>
+                                <option value="2">Class 2</option>
+                                <option value="3">Class 3</option>
+                                <option value="4">Class 4</option>
+                                <option value="5">Class 5</option>
+                                <option value="6">Class 6</option>
+                                <option value="7">Class 7</option>
+                                <option value="8">Class 8</option>
+                                <option value="9">Class 9</option>
+                                <option value="10">Class 10</option>
+                                <option value="11">Class 11</option>
+                                <option value="12">Class 12</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Previous School</label>
+                        <input type="text" name="previousSchool" placeholder="Name of previous school (if any)">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Parent/Guardian Details</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Father's Name *</label>
+                            <input type="text" name="fatherName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Mother's Name *</label>
+                            <input type="text" name="motherName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Father's Occupation</label>
+                            <input type="text" name="fatherOccupation">
+                        </div>
+                        <div class="form-group">
+                            <label>Mother's Occupation</label>
+                            <input type="text" name="motherOccupation">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Contact Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Contact Number *</label>
+                            <input type="tel" name="contactNumber" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Alternate Number</label>
+                            <input type="tel" name="alternateNumber" pattern="[0-9]{10}" placeholder="10-digit mobile number">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Residential Address *</label>
+                        <textarea name="address" rows="3" required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Additional Information</h3>
+                    <div class="form-group">
+                        <label>Message / Special Requirements</label>
+                        <textarea name="message" rows="4" placeholder="Any additional information you'd like to share..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="welcome-button">Submit Enquiry</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Army Public School Ambala Cantt. All Rights Reserved. | Empowering Minds, Building Futures</p>
+    </footer>
+    
+    <script>
+        // Smooth Scrolling Enhancement
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scroll for all anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const offsetTop = target.offsetTop - 80;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+
+        function closeWelcome() {
+            document.getElementById('welcomeOverlay').style.display = 'none';
+        }
+
+        function exploreSchool() {
+            document.getElementById('welcomeOverlay').style.display = 'none';
+            const aboutSection = document.getElementById('about');
+            const offsetTop = aboutSection.offsetTop - 80;
+            window.scrollTo({
+                top: offsetTop,
+                behavior: 'smooth'
+            });
+        }
+
+        function openEnquiryForm() {
+            document.getElementById('enquiryOverlay').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEnquiryForm() {
+            document.getElementById('enquiryOverlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function submitEnquiry(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+            
+            // Here you would typically send the data to a server
+            console.log('Enquiry Form Data:', data);
+            
+            // Show success message
+            alert('Thank you for your enquiry! We will contact you soon.\n\nYour enquiry has been received successfully.');
+            
+            // Reset form and close
+            event.target.reset();
+            closeEnquiryForm();
+        }
+
+        // Close overlay when clicking outside the form
+        document.addEventListener('click', function(event) {
+            const overlay = document.getElementById('enquiryOverlay');
+            if (event.target === overlay) {
+                closeEnquiryForm();
+            }
+        });
+
+        // Smooth scrolling for CTA buttons
+        function smoothScrollTo(elementId) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                const offsetTop = element.offsetTop - 80;
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        }
+    </script>
+</body>
+</html>
+    <!-- About Section -->
+    <section id="about" class="about">
+        <h2 class="section-title">About Us</h2>
+        <p class="section-subtitle">A Legacy of Excellence & Discipline</p>
+        <div class="about-content">
+            <div class="about-text">
+                <p><strong>Army Public School Ambala Cantt</strong> stands as a beacon of quality education, combining academic excellence with discipline and character building. Established under the aegis of the Army Welfare Education Society (AWES), we are committed to providing world-class education to the wards of Army personnel and civilians alike.</p>
+                <p>Our institution is built on the pillars of <strong>discipline, dedication, and determination</strong>. We believe in holistic development, ensuring that every student excels not just academically but also in sports, arts, and social responsibilities. Our state-of-the-art infrastructure and experienced faculty create an environment where students thrive.</p>
+                <p>With a rich tradition of producing outstanding results and nurturing responsible citizens, APS Ambala Cantt continues to set benchmarks in education. We instill values of <strong>patriotism, integrity, and excellence</strong> that prepare our students for the challenges of tomorrow.</p>
+            </div>
+            <div class="about-image">🎓</div>
+        </div>
+    </section>
+
+    <!-- Academics Section -->
+    <section id="academics" class="academics">
+        <h2 class="section-title">Academics</h2>
+        <p class="section-subtitle">Comprehensive Education from Foundation to Excellence
+            <script src="script.js"></script>
+</body>
+</html>
+<!-- Infrastructure Section -->
+    <section id="infrastructure" class="infrastructure">
+        <h2 class="section-title">Infrastructure</h2>
+        <p class="section-subtitle">World-Class Facilities for Holistic Development</p>
+        <div class="infra-grid">
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>🏫 Smart Classrooms</h3>
+                    <p>Modern, technology-enabled classrooms for interactive learning</p>
+                </div>
+            </div>
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>📖 Library</h3>
+                    <p>Extensive collection of books, journals, and digital resources</p>
+                </div>
+            </div>
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>⚽ Sports Complex</h3>
+                    <p>State-of-the-art facilities for various indoor and outdoor sports</p>
+                </div>
+            </div>
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>🎭 Auditorium</h3>
+                    <p>Modern auditorium for events, performances, and assemblies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities" class="activities">
+        <h2 class="section-title">Co-Curricular Activities</h2>
+        <p class="section-subtitle">Beyond Academics - Building Well-Rounded Individuals</p>
+        <div class="activity-cards">
+            <div class="activity-card">
+                <div class="activity-icon">🎨</div>
+                <h3>Arts & Crafts</h3>
+                <p>Nurturing creativity through painting, sculpture, and various art forms</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">🎵</div>
+                <h3>Music & Dance</h3>
+                <p>Developing talents in vocal, instrumental music, and dance forms</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">⚽</div>
+                <h3>Sports</h3>
+                <p>Training in cricket, football, basketball, athletics, and more</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">🎭</div>
+                <h3>Drama & Debate</h3>
+                <p>Building confidence through theatrical performances and public speaking</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <h2 class="section-title">Gallery</h2>
+        <p class="section-subtitle">Glimpses of Life at APS Ambala Cantt</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">📸</div>
+            <div class="gallery-item">🏆</div>
+            <div class="gallery-item">🎓</div>
+            <div class="gallery-item">🎪</div>
+            <div class="gallery-item">🏅</div>
+            <div class="gallery-item">🎉</div>
+        </div>
+    </section>
+
+    <!-- Admission Section -->
+    <section id="admission" class="admission">
+        <h2 class="section-title">Admission Process</h2>
+        <p class="section-subtitle">Join Our Distinguished Community</p>
+        <div class="admission-content">
+            <div class="admission-steps">
+                <div class="admission-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Registration</h3>
+                        <p>Fill out the admission form available at the school office or download from our website. Submit required documents including birth certificate, transfer certificate, and photographs.</p>
+                    </div>
+                </div>
+                <div class="admission-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Entrance Assessment</h3>
+                        <p>Students will appear for an age-appropriate assessment to evaluate their academic readiness and potential.</p>
+                    </div>
+                </div>
+                <div class="admission-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Interview</h3>
+                        <p>Parents and students meet with our admissions committee for a brief interview to understand expectations and answer queries.</p>
+                    </div>
+                </div>
+                <div class="admission-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Confirmation</h3>
+                        <p>Upon selection, complete the admission formalities by paying fees and submitting all required documents to secure your seat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Infrastructure Section -->
+    <section id="infrastructure" class="infrastructure">
+        <h2 class="section-title">Infrastructure</h2>
+        <p class="section-subtitle">World-Class Facilities for Holistic Development</p>
+        <div class="infra-grid">
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>🏫 Smart Classrooms</h3>
+                    <p>Modern, technology-enabled classrooms for interactive learning</p>
+                </div>
+            </div>
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>📖 Library</h3>
+                    <p>Extensive collection of books, journals, and digital resources</p>
+                </div>
+            </div>
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>⚽ Sports Complex</h3>
+                    <p>State-of-the-art facilities for various indoor and outdoor sports</p>
+                </div>
+            </div>
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>🎭 Auditorium</h3>
+                    <p>Modern auditorium for events, performances, and assemblies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities" class="activities">
+        <h2 class="section-title">Co-Curricular Activities</h2>
+        <p class="section-subtitle">Beyond Academics - Building Well-Rounded Individuals</p>
+        <div class="activity-cards">
+            <div class="activity-card">
+                <div class="activity-icon">🎨</div>
+                <h3>Arts & Crafts</h3>
+                <p>Nurturing creativity through painting, sculpture, and various art forms</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">🎵</div>
+                <h3>Music & Dance</h3>
+                <p>Developing talents in vocal, instrumental music, and dance forms</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">⚽</div>
+                <h3>Sports</h3>
+                <p>Training in cricket, football, basketball, athletics, and more</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">🎭</div>
+                <h3>Drama & Debate</h3>
+                <p>Building confidence through theatrical performances and public speaking</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <h2 class="section-title">Gallery</h2>
+        <p class="section-subtitle">Glimpses of Life at APS Ambala Cantt</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">📸</div>
+            <div class="gallery-item">🏆</div>
+            <div class="gallery-item">🎓</div>
+            <div class="gallery-item">🎪</div>
+            <div class="gallery-item">🏅</div>
+            <div class="gallery-item">🎉</div>
+        </div>
+    </section>
+
+    <!-- Admission Section -->
+    <section id="admission" class="admission">
+        <h2 class="section-title">Admission Process</h2>
+        <p class="section-subtitle">Join Our Distinguished Community</p>
+        <div class="admission-content">
+            <div class="admission-steps">
+                <div class="admission-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Registration</h3>
+                        <p>Fill out the admission form available at the school office or download from our website. Submit required documents including birth certificate, transfer certificate, and photographs.</p>
+                    </div>
+                </div>
+                <div class="admission-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Entrance Assessment</h3>
+                        <p>Students will appear for an age-appropriate assessment to evaluate their academic readiness and potential.</p>
+                    </div>
+                </div>
+                <div class="admission-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Interview</h3>
+                        <p>Parents and students meet with our admissions committee for a brief interview to understand expectations and answer queries.</p>
+                    </div>
+                </div>
+                <div class="admission-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Confirmation</h3>
+                        <p>Upon selection, complete the admission formalities by paying fees and submitting all required documents to secure your seat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-subtitle">Get in Touch with Us</p>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>📍 Address</h3>
+                <p>Army Public School<br>Ambala Cantt<br>Haryana, India</p>
+            </div>
+            <div class="contact-item">
+                <h3>📞 Phone</h3>
+                <p>+91-XXXX-XXXXXX<br>+91-XXXX-XXXXXX</p>
+            </div>
+            <div class="contact-item" onclick="openEnquiryForm()" style="cursor: pointer;">
+                <h3>📧 Email / Enquiry</h3>
+                <p>principal@apsambala.edu.in<br>info@apsambala.edu.in<br><br><strong style="color: #c62828;">Click here to send enquiry</strong></p>
+            </div>
+            <div class="contact-item">
+                <h3>⏰ Office Hours</h3>
+                <p>Monday - Friday<br>8:00 AM - 3:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enquiry Form Overlay -->
+    <div id="enquiryOverlay" class="welcome-overlay" style="display: none;">
+        <div class="enquiry-form-container">
+            <button class="welcome-close" onclick="closeEnquiryForm()">×</button>
+            <div class="form-header">
+                <div class="welcome-badge">📝</div>
+                <h2>Student Enquiry Form</h2>
+                <div class="welcome-subtitle">ARMY PUBLIC SCHOOL AMBALA CANTT</div>
+            </div>
+            
+            <form id="enquiryForm" class="enquiry-form" onsubmit="submitEnquiry(event)">
+                <div class="form-section">
+                    <h3 class="form-section-title">Student Details</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Student Name *</label>
+                            <input type="text" name="studentName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Birth *</label>
+                            <input type="date" name="dob" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gender *</label>
+                            <select name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Class Applying For *</label>
+                            <select name="class" required>
+                                <option value="">Select Class</option>
+                                <option value="nursery">Nursery</option>
+                                <option value="lkg">LKG</option>
+                                <option value="ukg">UKG</option>
+                                <option value="1">Class 1</option>
+                                <option value="2">Class 2</option>
+                                <option value="3">Class 3</option>
+                                <option value="4">Class 4</option>
+                                <option value="5">Class 5</option>
+                                <option value="6">Class 6</option>
+                                <option value="7">Class 7</option>
+                                <option value="8">Class 8</option>
+                                <option value="9">Class 9</option>
+                                <option value="10">Class 10</option>
+                                <option value="11">Class 11</option>
+                                <option value="12">Class 12</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Previous School</label>
+                        <input type="text" name="previousSchool" placeholder="Name of previous school (if any)">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Parent/Guardian Details</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Father's Name *</label>
+                            <input type="text" name="fatherName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Mother's Name *</label>
+                            <input type="text" name="motherName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Father's Occupation</label>
+                            <input type="text" name="fatherOccupation">
+                        </div>
+                        <div class="form-group">
+                            <label>Mother's Occupation</label>
+                            <input type="text" name="motherOccupation">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Contact Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Contact Number *</label>
+                            <input type="tel" name="contactNumber" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Alternate Number</label>
+                            <input type="tel" name="alternateNumber" pattern="[0-9]{10}" placeholder="10-digit mobile number">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Residential Address *</label>
+                        <textarea name="address" rows="3" required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Additional Information</h3>
+                    <div class="form-group">
+                        <label>Message / Special Requirements</label>
+                        <textarea name="message" rows="4" placeholder="Any additional information you'd like to share..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="welcome-button">Submit Enquiry</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Army Public School Ambala Cantt. All Rights Reserved. | Empowering Minds, Building Futures</p>
+    </footer>
+    
+    <script>
+        // Smooth Scrolling Enhancement
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scroll for all anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const offsetTop = target.offsetTop - 80;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+
+        function closeWelcome() {
+            document.getElementById('welcomeOverlay').style.display = 'none';
+        }
+
+        function exploreSchool() {
+            document.getElementById('welcomeOverlay').style.display = 'none';
+            const aboutSection = document.getElementById('about');
+            const offsetTop = aboutSection.offsetTop - 80;
+            window.scrollTo({
+                top: offsetTop,
+                behavior: 'smooth'
+            });
+        }
+
+        function openEnquiryForm() {
+            document.getElementById('enquiryOverlay').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEnquiryForm() {
+            document.getElementById('enquiryOverlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function submitEnquiry(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+            
+            // Here you would typically send the data to a server
+            console.log('Enquiry Form Data:', data);
+            
+            // Show success message
+            alert('Thank you for your enquiry! We will contact you soon.\n\nYour enquiry has been received successfully.');
+            
+            // Reset form and close
+            event.target.reset();
+            closeEnquiryForm();
+        }
+
+        // Close overlay when clicking outside the form
+        document.addEventListener('click', function(event) {
+            const overlay = document.getElementById('enquiryOverlay');
+            if (event.target === overlay) {
+                closeEnquiryForm();
+            }
+        });
+
+        // Smooth scrolling for CTA buttons
+        function smoothScrollTo(elementId) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                const offsetTop = element.offsetTop - 80;
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        }
+    </script>
+</body>
+</html>
+    <!-- Infrastructure Section -->
+    <section id="infrastructure" class="infrastructure">
+        <h2 class="section-title">Infrastructure</h2>
+        <p class="section-subtitle">World-Class Facilities for Holistic Development</p>
+        <div class="infra-grid">
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>🏫 Smart Classrooms</h3>
+                    <p>Modern, technology-enabled classrooms for interactive learning</p>
+                </div>
+            </div>
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>📖 Library</h3>
+                    <p>Extensive collection of books, journals, and digital resources</p>
+                </div>
+            </div>
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>⚽ Sports Complex</h3>
+                    <p>State-of-the-art facilities for various indoor and outdoor sports</p>
+                </div>
+            </div>
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>🎭 Auditorium</h3>
+                    <p>Modern auditorium for events, performances, and assemblies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+<!-- Infrastructure Section -->
+    <section id="infrastructure" class="infrastructure">
+        <h2 class="section-title">Infrastructure</h2>
+        <p class="section-subtitle">World-Class Facilities for Holistic Development</p>
+        <div class="infra-grid">
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>🏫 Smart Classrooms</h3>
+                    <p>Modern, technology-enabled classrooms for interactive learning</p>
+                </div>
+            </div>
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>📖 Library</h3>
+                    <p>Extensive collection of books, journals, and digital resources</p>
+                </div>
+            </div>
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>⚽ Sports Complex</h3>
+                    <p>State-of-the-art facilities for various indoor and outdoor sports</p>
+                </div>
+            </div>
+            <div class="infra-item">
+                <div class="infra-overlay">
+                    <h3>🎭 Auditorium</h3>
+                    <p>Modern auditorium for events, performances, and assemblies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities" class="activities">
+        <h2 class="section-title">Co-Curricular Activities</h2>
+        <p class="section-subtitle">Beyond Academics - Building Well-Rounded Individuals</p>
+        <div class="activity-cards">
+            <div class="activity-card">
+                <div class="activity-icon">🎨</div>
+                <h3>Arts & Crafts</h3>
+                <p>Nurturing creativity through painting, sculpture, and various art forms</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">🎵</div>
+                <h3>Music & Dance</h3>
+                <p>Developing talents in vocal, instrumental music, and dance forms</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">⚽</div>
+                <h3>Sports</h3>
+                <p>Training in cricket, football, basketball, athletics, and more</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">🎭</div>
+                <h3>Drama & Debate</h3>
+                <p>Building confidence through theatrical performances and public speaking</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <h2 class="section-title">Gallery</h2>
+        <p class="section-subtitle">Glimpses of Life at APS Ambala Cantt</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">📸</div>
+            <div class="gallery-item">🏆</div>
+            <div class="gallery-item">🎓</div>
+            <div class="gallery-item">🎪</div>
+            <div class="gallery-item">🏅</div>
+            <div class="gallery-item">🎉</div>
+        </div>
+    </section>
+
+    <!-- Admission Section -->
+    <section id="admission" class="admission">
+        <h2 class="section-title">Admission Process</h2>
+        <p class="section-subtitle">Join Our Distinguished Community</p>
+        <div class="admission-content">
+            <div class="admission-steps">
+                <div class="admission-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Registration</h3>
+                        <p>Fill out the admission form available at the school office or download from our website. Submit required documents including birth certificate, transfer certificate, and photographs.</p>
+                    </div>
+                </div>
+                <div class="admission-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Entrance Assessment</h3>
+                        <p>Students will appear for an age-appropriate assessment to evaluate their academic readiness and potential.</p>
+                    </div>
+                </div>
+                <div class="admission-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Interview</h3>
+                        <p>Parents and students meet with our admissions committee for a brief interview to understand expectations and answer queries.</p>
+                    </div>
+                </div>
+                <div class="admission-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Confirmation</h3>
+                        <p>Upon selection, complete the admission formalities by paying fees and submitting all required documents to secure your seat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-subtitle">Get in Touch with Us</p>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>📍 Address</h3>
+                <p>Army Public School<br>Ambala Cantt<br>Haryana, India</p>
+            </div>
+            <div class="contact-item">
+                <h3>📞 Phone</h3>
+                <p>+91-XXXX-XXXXXX<br>+91-XXXX-XXXXXX</p>
+            </div>
+            <div class="contact-item email-card" onclick="openEnquiryForm()">
+                <h3>📧 Email / Enquiry</h3>
+                <p>principal@apsambala.edu.in<br>info@apsambala.edu.in<br><br><strong>Click here to send enquiry</strong></p>
+            </div>
+            <div class="contact-item">
+                <h3>⏰ Office Hours</h3>
+                <p>Monday - Friday<br>8:00 AM - 3:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enquiry Form Overlay -->
+    <div id="enquiryOverlay" class="welcome-overlay" style="display: none;">
+        <div class="enquiry-form-container">
+            <button class="welcome-close" onclick="closeEnquiryForm()">×</button>
+            <div class="form-header">
+                <div class="welcome-badge">📝</div>
+                <h2>Student Enquiry Form</h2>
+                <div class="welcome-subtitle">ARMY PUBLIC SCHOOL AMBALA CANTT</div>
+            </div>
+            
+            <form id="enquiryForm" class="enquiry-form" onsubmit="submitEnquiry(event)">
+                <div class="form-section">
+                    <h3 class="form-section-title">Student Details</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Student Name *</label>
+                            <input type="text" name="studentName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Birth *</label>
+                            <input type="date" name="dob" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gender *</label>
+                            <select name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Class Applying For *</label>
+                            <select name="class" required>
+                                <option value="">Select Class</option>
+                                <option value="nursery">Nursery</option>
+                                <option value="lkg">LKG</option>
+                                <option value="ukg">UKG</option>
+                                <option value="1">Class 1</option>
+                                <option value="2">Class 2</option>
+                                <option value="3">Class 3</option>
+                                <option value="4">Class 4</option>
+                                <option value="5">Class 5</option>
+                                <option value="6">Class 6</option>
+                                <option value="7">Class 7</option>
+                                <option value="8">Class 8</option>
+                                <option value="9">Class 9</option>
+                                <option value="10">Class 10</option>
+                                <option value="11">Class 11</option>
+                                <option value="12">Class 12</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Previous School</label>
+                        <input type="text" name="previousSchool" placeholder="Name of previous school (if any)">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Parent/Guardian Details</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Father's Name *</label>
+                            <input type="text" name="fatherName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Mother's Name *</label>
+                            <input type="text" name="motherName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Father's Occupation</label>
+                            <input type="text" name="fatherOccupation">
+                        </div>
+                        <div class="form-group">
+                            <label>Mother's Occupation</label>
+                            <input type="text" name="motherOccupation">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Contact Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Contact Number *</label>
+                            <input type="tel" name="contactNumber" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Alternate Number</label>
+                            <input type="tel" name="alternateNumber" pattern="[0-9]{10}" placeholder="10-digit mobile number">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Residential Address *</label>
+                        <textarea name="address" rows="3" required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Additional Information</h3>
+                    <div class="form-group">
+                        <label>Message / Special Requirements</label>
+                        <textarea name="message" rows="4" placeholder="Any additional information you'd like to share..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="welcome-button">Submit Enquiry</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Army Public School Ambala Cantt. All Rights Reserved. | Empowering Minds, Building Futures</p>
+    </footer>
+    
+    <script>
+        // Smooth Scrolling Enhancement
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scroll for all anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const offsetTop = target.offsetTop - 80;
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+
+        function closeWelcome() {
+            document.getElementById('welcomeOverlay').style.display = 'none';
+        }
+
+        function exploreSchool() {
+            document.getElementById('welcomeOverlay').style.display = 'none';
+            const aboutSection = document.getElementById('about');
+            const offsetTop = aboutSection.offsetTop - 80;
+            window.scrollTo({
+                top: offsetTop,
+                behavior: 'smooth'
+            });
+        }
+
+        function openEnquiryForm() {
+            document.getElementById('enquiryOverlay').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEnquiryForm() {
+            document.getElementById('enquiryOverlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function submitEnquiry(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+            
+            // Here you would typically send the data to a server
+            console.log('Enquiry Form Data:', data);
+            
+            // Show success message
+            alert('Thank you for your enquiry! We will contact you soon.\n\nYour enquiry has been received successfully.');
+            
+            // Reset form and close
+            event.target.reset();
+            closeEnquiryForm();
+        }
+
+        // Close overlay when clicking outside the form
+        document.addEventListener('click', function(event) {
+            const overlay = document.getElementById('enquiryOverlay');
+            if (event.target === overlay) {
+                closeEnquiryForm();
+            }
+        });
+
+        // Smooth scrolling for CTA buttons
+        function smoothScrollTo(elementId) {
+            const element = document.getElementById(elementId);
+            if (element) {
+                const offsetTop = element.offsetTop - 80;
+                window.scrollTo({
+                    top: offsetTop,
+                    behavior: 'smooth'
+                });
+            }
+        }
+    </script>
+</body>
+</html>
+    <!-- Activities Section -->
+    <section id="activities" class="activities">
+        <h2 class="section-title">Co-Curricular Activities</h2>
+        <p class="section-subtitle">Beyond Academics - Building Well-Rounded Individuals</p>
+        <div class="activity-cards">
+            <div class="activity-card">
+                <div class="activity-icon">🎨</div>
+                <h3>Arts & Crafts</h3>
+                <p>Nurturing creativity through painting, sculpture, and various art forms</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">🎵</div>
+                <h3>Music & Dance</h3>
+                <p>Developing talents in vocal, instrumental music, and dance forms</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">⚽</div>
+                <h3>Sports</h3>
+                <p>Training in cricket, football, basketball, athletics, and more</p>
+            </div>
+            <div class="activity-card">
+                <div class="activity-icon">🎭</div>
+                <h3>Drama & Debate</h3>
+                <p>Building confidence through theatrical performances and public speaking</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <h2 class="section-title">Gallery</h2>
+        <p class="section-subtitle">Glimpses of Life at APS Ambala Cantt</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">📸</div>
+            <div class="gallery-item">🏆</div>
+            <div class="gallery-item">🎓</div>
+            <div class="gallery-item">🎪</div>
+            <div class="gallery-item">🏅</div>
+            <div class="gallery-item">🎉</div>
+        </div>
+    </section>
+
+    <!-- Admission Section -->
+    <section id="admission" class="admission">
+        <h2 class="section-title">Admission Process</h2>
+        <p class="section-subtitle">Join Our Distinguished Community</p>
+        <div class="admission-content">
+            <div class="admission-steps">
+                <div class="admission-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Registration</h3>
+                        <p>Fill out the admission form available at the school office or download from our website. Submit required documents including birth certificate, transfer certificate, and photographs.</p>
+                    </div>
+                </div>
+                <div class="admission-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Entrance Assessment</h3>
+                        <p>Students will appear for an age-appropriate assessment to evaluate their academic readiness and potential.</p>
+                    </div>
+                </div>
+                <div class="admission-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Interview</h3>
+                        <p>Parents and students meet with our admissions committee for a brief interview to understand expectations and answer queries.</p>
+                    </div>
+                </div>
+                <div class="admission-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Confirmation</h3>
+                        <p>Upon selection, complete the admission formalities by paying fees and submitting all required documents to secure your seat.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-subtitle">Get in Touch with Us</p>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>📍 Address</h3>
+                <p>Army Public School<br>Ambala Cantt<br>Haryana, India</p>
+            </div>
+            <div class="contact-item">
+                <h3>📞 Phone</h3>
+                <p>+91-XXXX-XXXXXX<br>+91-XXXX-XXXXXX</p>
+            </div>
+            <div class="contact-item" onclick="openEnquiryForm()" style="cursor: pointer;">
+                <h3>📧 Email / Enquiry</h3>
+                <p>principal@apsambala.edu.in<br>info@apsambala.edu.in<br><br><strong style="color: #c62828;">Click here to send enquiry</strong></p>
+            </div>
+            <div class="contact-item">
+                <h3>⏰ Office Hours</h3>
+                <p>Monday - Friday<br>8:00 AM - 3:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Enquiry Form Overlay -->
+    <div id="enquiryOverlay" class="welcome-overlay" style="display: none;">
+        <div class="enquiry-form-container">
+            <button class="welcome-close" onclick="closeEnquiryForm()">×</button>
+            <div class="form-header">
+                <div class="welcome-badge">📝</div>
+                <h2>Student Enquiry Form</h2>
+                <div class="welcome-subtitle">ARMY PUBLIC SCHOOL AMBALA CANTT</div>
+            </div>
+            
+            <form id="enquiryForm" class="enquiry-form" onsubmit="submitEnquiry(event)">
+                <div class="form-section">
+                    <h3 class="form-section-title">Student Details</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Student Name *</label>
+                            <input type="text" name="studentName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Date of Birth *</label>
+                            <input type="date" name="dob" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gender *</label>
+                            <select name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Class Applying For *</label>
+                            <select name="class" required>
+                                <option value="">Select Class</option>
+                                <option value="nursery">Nursery</option>
+                                <option value="lkg">LKG</option>
+                                <option value="ukg">UKG</option>
+                                <option value="1">Class 1</option>
+                                <option value="2">Class 2</option>
+                                <option value="3">Class 3</option>
+                                <option value="4">Class 4</option>
+                                <option value="5">Class 5</option>
+                                <option value="6">Class 6</option>
+                                <option value="7">Class 7</option>
+                                <option value="8">Class 8</option>
+                                <option value="9">Class 9</option>
+                                <option value="10">Class 10</option>
+                                <option value="11">Class 11</option>
+                                <option value="12">Class 12</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Previous School</label>
+                        <input type="text" name="previousSchool" placeholder="Name of previous school (if any)">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Parent/Guardian Details</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Father's Name *</label>
+                            <input type="text" name="fatherName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Mother's Name *</label>
+                            <input type="text" name="motherName" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Father's Occupation</label>
+                            <input type="text" name="fatherOccupation">
+                        </div>
+                        <div class="form-group">
+                            <label>Mother's Occupation</label>
+                            <input type="text" name="motherOccupation">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Contact Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Contact Number *</label>
+                            <input type="tel" name="contactNumber" pattern="[0-9]{10}" placeholder="10-digit mobile number" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Alternate Number</label>
+                            <input type="tel" name="alternateNumber" pattern="[0-9]{10}" placeholder="10-digit mobile number">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Residential Address *</label>
+                        <textarea name="address" rows="3" required></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Additional Information</h3>
+                    <div class="form-group">
+                        <label>Message / Special Requirements</label>
+                        <textarea name="message" rows="4" placeholder="Any additional information you'd like to share..."></textarea>
+                    </div>
+                </div>
+
+                <button type="submit" class="welcome-button">Submit Enquiry</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Army Public School Ambala Cantt. All Rights Reserved. | Empowering Minds, Building Futures</p>
+    </footer>
+    
+    <script>
+        function closeWelcome() {
+            document.getElementById('welcomeOverlay').style.display = 'none';
+        }
+
+        function exploreSchool() {
+            document.getElementById('welcomeOverlay').style.display = 'none';
+            document.getElementById('about').scrollIntoView({behavior: 'smooth'});
+        }
+
+        function openEnquiryForm() {
+            document.getElementById('enquiryOverlay').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEnquiryForm() {
+            document.getElementById('enquiryOverlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function submitEnquiry(event) {
+            event.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+            
+            // Here you would typically send the data to a server
+            console.log('Enquiry Form Data:', data);
+            
+            // Show success message
+            alert('Thank you for your enquiry! We will contact you soon.\n\nYour enquiry has been received successfully.');
+            
+            // Reset form and close
+            event.target.reset();
+            closeEnquiryForm();
+        }
+
+        // Close overlay when clicking outside the form
+        document.addEventListener('click', function(event) {
+            const overlay = document.getElementById('enquiryOverlay');
+            if (event.target === overlay) {
+                closeEnquiryForm();
+            }
+        });
+    </script>
+</body>
+</html>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-subtitle">Get in Touch with Us</p>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>📍 Address</h3>
+                <p>Army Public School<br>Ambala Cantt<br>Haryana, India</p>
+            </div>
+            <div class="contact-item">
+                <h3>📞 Phone</h3>
+                <p>+91-XXXX-XXXXXX<br>+91-XXXX-XXXXXX</p>
+            </div>
+            <div class="contact-item">
+                <h3>📧 Email</h3>
+                <p>principal@apsambala.edu.in<br>info@apsambala.edu.in</p>
+            </div>
+            <div class="contact-item">
+                <h3>⏰ Office Hours</h3>
+                <p>Monday - Friday<br>8:00 AM - 3:00 PM</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Army Public School Ambala Cantt. All Rights Reserved. | Empowering Minds, Building Futures</p>
+    </footer>
+    
+    <script>
+        function closeWelcome() {
+            document.getElementById('welcomeOverlay').style.display = 'none';
+        }
+
+        function exploreSchool() {
+            document.getElementById('welcomeOverlay').style.display = 'none';
+            document.getElementById('about').scrollIntoView({behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
+
+        </p>
+        <div class="academic-grid">
+            <div class="academic-card">
+                <div class="academic-icon">📚</div>
+                <h3>Curriculum</h3>
+                <p>We follow the CBSE curriculum, ensuring a balanced approach to academics that fosters critical thinking and creativity.</p>
+            </div>
+            <div class="academic-card">
+                <div class="academic-icon">👩‍🏫</div>
+                <h3>Faculty</h3>
+                <p>Our experienced and dedicated faculty members are committed to nurturing each student's potential and guiding them towards success.</p>
+            </div>
+            <div class="academic-card">
+                <div class="academic-icon">🧪</div>
+                <h3>Laboratories</h3>
+                <p>State-of-the-art science and computer labs provide hands-on learning experiences, enhancing students' understanding of theoretical concepts.</p>
+            </div>
+            <div class="academic-card">
+                <div class="academic-icon">📈</div>
+                <h3>Performance</h3>
+                <p>Consistently achieving excellent results in board examinations, our students excel in academics and beyond.</p>
+            </div>
+        </div>
+    </section>                                  
+    <script>
+        function closeWelcome() {
+            document.getElementById('welcomeOverlay').style.display = 'none';
+        }
+
+        function exploreSchool() {
+            document.getElementById('welcomeOverlay').style.display = 'none';
+            document.getElementById('about').scrollIntoView({behavior: 'smooth'});
+        }
+        
